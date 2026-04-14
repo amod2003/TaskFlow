@@ -18,7 +18,7 @@ class Task(Base):
     status = Column(Enum(TaskStatus), nullable=False, default=TaskStatus.TODO)
     priority = Column(Enum(TaskPriority), nullable=False, default=TaskPriority.MEDIUM)
     due_date = Column(Date, nullable=True)
-    tags = Column(String(500), nullable=True)  # Added via migration 2; comma-separated
+    tags = Column(String(500), nullable=True)  # comma-separated tags
     updated_at = Column(
         DateTime(timezone=True),
         default=lambda: datetime.now(timezone.utc),
