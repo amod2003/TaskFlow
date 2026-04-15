@@ -3,7 +3,7 @@ from typing import List
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 
-from app.auth.deps import admin_required
+from app.auth.deps import admin_required, get_current_user
 from app.db.dependencies import get_db
 from app.models.user import User
 from app.schemas.user import UserCreate, UserResponse, UserUpdate
@@ -37,9 +37,9 @@ def create_user(
 @router.get("", response_model=List[UserResponse])
 def list_users(
     db: Session = Depends(get_db),
-    _: User = Depends(admin_required),
-):
-    return db.query(User).all()
+    _: User = Depends(get_current_user),  # Any authenticated user can list users
+):                                         # Needed so managers can pick members to add
+    return db.query(User).filter(User.is_active == True).all()
 
 
 @router.get("/{user_id}", response_model=UserResponse)
